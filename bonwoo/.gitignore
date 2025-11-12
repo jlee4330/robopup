@@ -1,0 +1,6 @@
+node_modules/
+_*.js
+.DS_Store
+.vscode/
+localstorage/
+.env
