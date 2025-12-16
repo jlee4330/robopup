@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <title>Minimal Socket</title>
+  </head>
+  <body>
+    <h1>Socket 엑기스</h1>
+    <input type="text" id="input" />
+    <button onclick="sendMsg()">전송</button>
+    <div id="msgs"></div>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+      const socket = io("http://localhost:8080");
+      const msgs = document.getElementById("msgs");
+
+      // [프론트엔드] 서버로부터 'server_time' 이벤트 수신
+      socket.on("server_time", (data) => {
+        msgs.innerHTML += `<div style="color: blue;">${data}</div>`;
+      });
+
+      // [프론트엔드] 서버로부터 'message' 이벤트 수신 (내가 보낸 메시지가 서버를 거쳐 돌아옴)
+      socket.on("message", (data) => {
+        msgs.innerHTML += `<div>>> ${data}</div>`;
+      });
+
+      // [프론트엔드 -> 백엔드] 'message' 이벤트 전송
+      function sendMsg() {
+        const input = document.getElementById("input");
+        const msg = input.value;
+        if (msg) {
+          socket.emit("message", msg);
+          input.value = "";
+        }
+      }
+    </script>
+  </body>
+</html>
